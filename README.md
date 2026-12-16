@@ -131,4 +131,4 @@ The artifact is generated at `target/ecommers_website-0.0.1-SNAPSHOT.war` and ca
 
 ## Author
 
-**Remon Kaheel** — [GitHub](https://github.com/Remonkaheel)
+**Remon Kaheel** · [oremoo97@gmail.com](mailto:oremoo97@gmail.com) · [LinkedIn](https://www.linkedin.com/in/remon-kaheel-52b025264/) · [GitHub](https://github.com/Remonkaheel)
