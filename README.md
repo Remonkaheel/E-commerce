@@ -73,12 +73,27 @@ CREATE DATABASE ecommers CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ### 2. Configure the database connection
-Edit `src/main/resources/application.properties`:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/ecommers?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=YOUR_PASSWORD
+
+The connection details are read from environment variables, so no credentials are stored in the
+repository. Copy the sample file and fill in your own values:
+
+```bash
+cp .env.example .env
 ```
+
+| Variable | Default |
+| --- | --- |
+| `DB_URL` | `jdbc:mysql://localhost:3306/ecommers?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
+| `DB_USERNAME` | `root` |
+| `DB_PASSWORD` | *(empty)* |
+
+Spring Boot reads real environment variables, not the `.env` file itself, so load it into your shell
+before starting the app (or set the three variables in your IDE's run configuration):
+
+```bash
+set -a; . ./.env; set +a
+```
+
 Hibernate creates and updates the tables automatically (`spring.jpa.hibernate.ddl-auto=update`).
 
 ### 3. Run the application
